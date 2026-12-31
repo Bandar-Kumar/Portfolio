@@ -57,8 +57,9 @@ export default function Universe() {
         <canvas ref={canvas} />
       </div>
       {state === "on" && active && (
-        <button type="button" className="motion" onClick={toggle}>
-          {playing ? "Pause" : "Play"}<span className="long"> motion</span>
+        <button type="button" className="motion" aria-label={playing ? "Pause motion" : "Play motion"} onClick={toggle}>
+          <span className="motion-text">{playing ? "Pause motion" : "Play motion"}</span>
+          <svg className="motion-icon" viewBox="0 0 10 10" aria-hidden="true"><path d={playing ? "M2 1h2v8H2zM6 1h2v8H6z" : "M2.5 1 9 5 2.5 9z"} /></svg>
         </button>
       )}
     </>

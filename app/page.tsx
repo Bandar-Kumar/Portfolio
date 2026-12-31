@@ -21,7 +21,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="explorer" data-view="explorer" className="scene">
+      <section id="explorer" data-nav="about" data-view="explorer" className="scene">
         <div className="col">
           <Portrait />
           <h2>I like finding the way through</h2>
@@ -44,12 +44,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="work" data-view="gate" className="scene gate">
+      <section id="work" data-nav="work" data-view="gate" className="scene gate">
         <h2>Two worlds ahead</h2>
         <p>One proves its answers. One won its category.</p>
       </section>
 
-      <section data-view="medimind" className="scene world">
+      <section data-nav="work" data-view="medimind" className="scene world">
         <div className="col">
           <h2>{medimind.name}</h2>
           <p className="lede">{medimind.summary}</p>
@@ -65,7 +65,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-view="caption" className="scene world right">
+      <section data-nav="work" data-view="caption" className="scene world right">
         <div className="col">
           <h2>{caption.name}</h2>
           <p className="lede">{caption.summary}</p>
@@ -79,7 +79,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" data-view="stars" className="scene wide">
+      <section id="skills" data-nav="work" data-view="stars" className="scene wide">
         <h2>Every skill leads back to its proof</h2>
         <p className="intro">Pick a star to see where I used it.</p>
         <Constellation />
@@ -93,7 +93,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="timeline" data-view="timeline" className="scene tall">
+      <section id="timeline" data-nav="about" data-view="timeline" className="scene tall">
         <div className="col">
           <h2>The path so far</h2>
           <ol className="timeline">

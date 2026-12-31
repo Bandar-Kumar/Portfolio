@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 export default function Contact() {
   return (
-    <section id="contact" data-view="lattice" className="scene contact">
+    <section id="contact" data-nav="contact" data-view="lattice" className="scene contact">
       <div className="contact-text">
         <h2>Send a signal</h2>
         <p>I&rsquo;m looking for a first role in AI engineering, generative AI or data science.</p>

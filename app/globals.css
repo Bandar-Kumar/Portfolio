@@ -24,13 +24,17 @@ ul,ol{padding:0;list-style:none}dd{margin:0}
 .universe[data-state=on] canvas{opacity:1}
 .motion{position:fixed;right:1rem;bottom:1rem;z-index:10;font-size:.875rem;padding:.5rem .8rem;border-radius:2px;color:var(--soft);background:rgb(5 5 7/.8)}
 .motion:hover{color:var(--text)}
+.motion-icon{display:none;fill:currentColor}
 
 .nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:baseline;gap:.25rem 2rem;padding:1.1rem var(--pad);background:linear-gradient(rgb(5 5 7/.97) 60%,rgb(5 5 7/.8) 80%,transparent)}
 .nav a{text-decoration:none}
 .nav-name{font-family:var(--display),serif;font-size:1.2rem;white-space:nowrap}
 .nav nav{display:flex;gap:clamp(.9rem,2.2vw,2rem);font-size:.95rem}
-.nav nav a{padding:.35rem 0}
-.nav [aria-current]{color:var(--amber)}
+.nav nav a{position:relative;padding:.35rem 0}
+.nav nav a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:#fff;transform:scaleX(0)}
+.nav nav a[aria-current]::after{transform:none}
+@media (prefers-reduced-motion:no-preference){.nav nav a::after{transition:transform .3s ease-out}}
+.nav [aria-current]{color:#fff}
 
 main{overflow-x:clip}
 .scene{position:relative;min-height:125svh;display:flex;align-items:center;padding:7rem var(--pad)}
@@ -178,9 +182,12 @@ figcaption{color:var(--soft);font-size:.95rem;margin-top:1rem}
  .arrival .actions{align-items:center!important}
 }
 @media (max-width:600px){
+ /* A small icon in a full-size (44px) touch area. */
+ .motion{right:.2rem;bottom:.2rem;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none}
+ .motion-text{display:none}
+ .motion-icon{display:block;box-sizing:border-box;width:26px;height:26px;padding:8px;border-radius:50%;background:rgb(5 5 7/.8)}
  .nav{flex-direction:column;padding-block:.8rem 1.4rem}
  .nav nav{width:100%;justify-content:space-between}
- .long{position:absolute;clip-path:inset(50%)}
  .timeline li{grid-template-columns:1fr;gap:.2rem}
  .actions{align-items:flex-start;flex-direction:column}
 }

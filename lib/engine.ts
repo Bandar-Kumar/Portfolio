@@ -136,9 +136,9 @@ export class Engine {
     const aspect = w / h;
     gl.useProgram(prog.program);
     gl.uniform2f(l.uRes, w, h);
-    // On narrow screens the subject moves above the text instead of beside it.
+    // On narrow screens the subject moves above the text instead of beside it, and black holes are centred.
     const unit = h / Math.min(h, w * 1.35);
-    if (this.stacked) gl.uniform2f(l.uShift, x * 0.22, view.scene !== "gate" && view.scene !== "lattice" ? 0.5 * unit : 0);
+    if (this.stacked) gl.uniform2f(l.uShift, view.scene === "hole" ? 0 : x * 0.22, view.scene !== "gate" && view.scene !== "lattice" ? 0.5 * unit : 0);
     else gl.uniform2f(l.uShift, x * aspect * unit, y * unit);
     gl.uniform1f(l.uTime, this.time);
     gl.uniform1f(l.uAlpha, alpha);
