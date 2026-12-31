@@ -7,7 +7,7 @@ export default function Nav() {
   const path = usePathname();
   const here = (p: string) => (path.startsWith(p) ? "page" : undefined);
   return (
-    <header className="nav">
+    <header className="nav" data-home={path === "/"}>
       <Link href="/" className="nav-name">{site.name}</Link>
       <nav aria-label="Main">
         <Link href="/#work" aria-current={here("/work")}>Work</Link>

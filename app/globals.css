@@ -156,6 +156,7 @@ figcaption{color:var(--soft);font-size:.95rem;margin-top:1rem}
  .scene:not(.tall)>.col{width:min(33rem,52vw)}
 }
 @media (max-width:820px) and (orientation:portrait){
+ .scene:has(h1){min-height:100svh}
  .scene{align-items:flex-end;padding-block:7rem 5rem}
  .scene:not(.arrival) .col::before{inset:-4rem -100vw -6rem;background:linear-gradient(transparent,rgb(5 5 7/.82) 5rem)}
 }
@@ -167,6 +168,14 @@ figcaption{color:var(--soft);font-size:.95rem;margin-top:1rem}
  .star::before{left:.6rem;top:50%}
  .split,.features,.setback,.trace-body{grid-template-columns:1fr}
  .contact-text::before{inset:-6rem -1.25rem}
+}
+@media (max-width:600px) and (orientation:portrait){
+ /* The opening screen is centred under the black hole, and the heading already shows the name. */
+ .nav[data-home=true] .nav-name{display:none}
+ .arrival{justify-content:center}
+ .arrival .col{justify-items:center;text-align:center}
+ .arrival .lede{text-wrap:balance}
+ .arrival .actions{align-items:center!important}
 }
 @media (max-width:600px){
  .nav{flex-direction:column;padding-block:.8rem 1.4rem}
